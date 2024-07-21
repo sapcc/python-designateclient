@@ -176,7 +176,7 @@ class ZoneExportsController(V2Controller):
 
 
 class ZoneImportsController(V2Controller):
-    def create(self, zone_file_contents, attributes=None):
+    def create(self, zone_file_contents, attributes=None, force=False):
         if attributes:
             data = {
                 'zonefile': zone_file_contents,
@@ -186,6 +186,9 @@ class ZoneImportsController(V2Controller):
         else:
             data = zone_file_contents
             headers = {'Content-Type': 'text/dns'}
+
+        if force:
+            headers['X-Designate-Force-Import'] = 'true' 
 
         return self._post('/zones/tasks/imports', data=data,
                           headers=headers)

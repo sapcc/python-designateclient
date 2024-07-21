@@ -724,6 +724,10 @@ class ImportZoneCommand(command.ShowOne):
                             help='Path to a zone file', type=str)
         parser.add_argument('--attributes', help='Zone Attributes',
                             nargs='+')
+        parser.add_argument('--force',
+                            required=False,
+                            action='store_true',
+                            help="Import existing zone")
 
         common.add_all_common_options(parser)
 
@@ -749,7 +753,9 @@ class ImportZoneCommand(command.ShowOne):
                         "Attributes are <key>:<value> formatted" % attr
                     )
 
-        data = client.zone_imports.create(zone_file_contents, attributes)
+        force = parsed_args.force
+
+        data = client.zone_imports.create(zone_file_contents, attributes, force=force)
         _format_zone_import_record(data)
 
         LOG.info('Zone Import %s was created', data['id'])
