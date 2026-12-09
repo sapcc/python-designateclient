@@ -6,7 +6,7 @@ patches:
     title: GitHub-Actions
     depends_on: []
     status: integrated
-    commits: ["419dfd8"]
+    commits: ["419dfd88"]
 
   - id: PATCH-001
     title: Make zone optional when listing shared zones
