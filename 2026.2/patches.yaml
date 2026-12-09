@@ -1,0 +1,48 @@
+schema_version: 1
+release: stable/2026.2-m3
+
+patches:
+  - id: PATCH-000
+    title: GitHub-Actions
+    depends_on: []
+    status: pending
+
+  - id: PATCH-001
+    title: Make zone optional when listing shared zones
+    depends_on: []
+    status: pending
+
+  - id: PATCH-002
+    title: Allow specifying pool_id during zone import
+    depends_on: []
+    status: pending
+
+  - id: PATCH-003
+    title: Allow SOA settings during zone create or update
+    depends_on: []
+    status: pending
+
+  - id: PATCH-004
+    title: Allow Zone Serial to be set
+    depends_on: [PATCH-003]
+    status: pending
+
+  - id: PATCH-005
+    title: Add zone import force command
+    depends_on: [PATCH-002]
+    status: pending
+
+  - id: PATCH-006
+    title: Extract rate limit error to fix TypeError on rate limit exceed
+    depends_on: []
+    status: pending
+
+  - id: PATCH-007
+    title: Migrate to pyproject.toml
+    depends_on: []
+    status: pending
+
+  - id: PATCH-008
+    title: Add read-only pool and pool share commands to the OSC client
+    depends_on: [PATCH-007]
+    status: pending
