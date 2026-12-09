@@ -7,3 +7,61 @@ patches:
     depends_on: []
     status: integrated
     commits: []
+
+  - id: PATCH-001
+    title: Migrate to pyproject.toml
+    depends_on: []
+    status: integrated
+    commits:
+      - d9a1393
+
+  - id: PATCH-002
+    title: Allow SOA settings during zone create or update
+    depends_on: []
+    status: integrated
+    commits:
+      - 00d9ba6
+
+  - id: PATCH-003
+    title: Allow Zone Serial to be set
+    depends_on: [PATCH-002]
+    status: integrated
+    commits:
+      - 19d00ab
+
+  - id: PATCH-004
+    title: Allow specifying pool_id during zone import
+    depends_on: []
+    status: integrated
+    commits:
+      - 286d095
+
+  - id: PATCH-005
+    title: Add zone import force command
+    depends_on: [PATCH-004]
+    status: integrated
+    commits:
+      - 9e90d71
+      - d74a45b
+
+  - id: PATCH-006
+    title: Make zone optional when listing shared zones
+    depends_on: []
+    status: integrated
+    commits:
+      - 9b81d97
+      - a852c53
+
+  - id: PATCH-007
+    title: Extract rate limit error to fix TypeError on rate limit exceed
+    depends_on: []
+    status: integrated
+    commits:
+      - 8632b86
+
+  - id: PATCH-008
+    title: Add read-only pool and pool share commands to the OSC client
+    depends_on: [PATCH-001]
+    status: integrated
+    commits:
+      - 84981eb
