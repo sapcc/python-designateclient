@@ -9,59 +9,94 @@ patches:
     commits: []
 
   - id: PATCH-001
-    title: Migrate to pyproject.toml
-    depends_on: []
-    status: integrated
-    commits:
-      - d9a1393
-
-  - id: PATCH-002
-    title: Allow SOA settings during zone create or update
-    depends_on: []
-    status: integrated
-    commits:
-      - 00d9ba6
-
-  - id: PATCH-003
-    title: Allow Zone Serial to be set
-    depends_on: [PATCH-002]
-    status: integrated
-    commits:
-      - 19d00ab
-
-  - id: PATCH-004
-    title: Allow specifying pool_id during zone import
-    depends_on: []
-    status: integrated
-    commits:
-      - 286d095
-
-  - id: PATCH-005
-    title: Add zone import force command
-    depends_on: [PATCH-004]
-    status: integrated
-    commits:
-      - 9e90d71
-      - d74a45b
-
-  - id: PATCH-006
     title: Make zone optional when listing shared zones
     depends_on: []
     status: integrated
     commits:
       - 9b81d97
       - a852c53
+    notes: >
+      Makes the zone argument optional in `zone share list` to match the SAP
+      Designate Dalmatian API and avoid an extra GET per zone in the UI.
+      Semi-compatible with Designate Xena shared zones. a852c53 fixes the
+      criterion parameter (convert to dict before use) and adjusts the test
+      to use query-param format (/zones/shares?zone_id=id) matching the CCloud
+      API shape.
 
-  - id: PATCH-007
+  - id: PATCH-002
+    title: Allow specifying pool_id during zone import
+    depends_on: []
+    status: integrated
+    commits:
+      - 286d095
+    notes: >
+      Cherry-picked from eef1b65. Adds --pool-id option to zone import CLI
+      command and passes pool_id as an X-Designate-Pool-ID header.
+
+  - id: PATCH-003
+    title: Allow SOA settings during zone create or update
+    depends_on: []
+    status: integrated
+    commits:
+      - 00d9ba6
+    notes: >
+      Cherry-picked from 817d576. Adds refresh, retry, expire and minimum SOA
+      parameters to zone create and zone set CLI commands and to the v2 zones
+      API wrapper.
+
+  - id: PATCH-004
+    title: Allow Zone Serial to be set
+    depends_on: [PATCH-003]
+    status: integrated
+    commits:
+      - 19d00ab
+    notes: >
+      Cherry-picked from c88f496. Adds a --serial option to zone create and
+      zone set. Depends on PATCH-003 because it modifies the same function
+      signature that PATCH-003 introduced (expire/retry/minimum params).
+
+  - id: PATCH-005
+    title: Add zone import force command
+    depends_on: [PATCH-002]
+    status: integrated
+    commits:
+      - 9e90d71
+      - d74a45b
+    notes: >
+      Adds --force flag to zone import CLI and passes X-Designate-Force-Import
+      header. Depends on PATCH-002 because it extends the same zone import code
+      path that PATCH-002 modified. d74a45b fixes the header value to be passed
+      as a string to avoid a type error in the HTTP header construction.
+
+  - id: PATCH-006
     title: Extract rate limit error to fix TypeError on rate limit exceed
     depends_on: []
     status: integrated
     commits:
       - 8632b86
+    notes: >
+      Rate limit middleware returns a different response format than the
+      OpenStack API. Adds a RateLimitError exception class and detection logic
+      in the v2 client so a 429 response does not raise a TypeError.
+
+  - id: PATCH-007
+    title: Migrate to pyproject.toml
+    depends_on: []
+    status: integrated
+    commits:
+      - d9a1393
+    notes: >
+      Replaces setup.cfg and setup.py with pyproject.toml. Required as a base
+      for any subsequent patch that registers new entry_points (e.g. PATCH-008).
 
   - id: PATCH-008
     title: Add read-only pool and pool share commands to the OSC client
-    depends_on: [PATCH-001]
+    depends_on: [PATCH-007]
     status: integrated
     commits:
       - 84981eb
+    notes: >
+      Adds dns pool list/show and dns pool share create/list/show/delete
+      commands. Pool lifecycle (create/update/delete) is intentionally omitted
+      as it is owned by designate-manage. Depends on PATCH-007 because the new
+      entry_points are registered in pyproject.toml.
