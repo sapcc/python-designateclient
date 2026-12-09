@@ -724,6 +724,10 @@ class ImportZoneCommand(command.ShowOne):
                             help='Path to a zone file', type=str)
         parser.add_argument('--attributes', help='Zone Attributes',
                             nargs='+')
+        parser.add_argument('--pool_id',
+                            required=False,
+                            help="Pool ID where zone should be scheduled",
+                            type=str)
 
         common.add_all_common_options(parser)
 
@@ -748,6 +752,13 @@ class ImportZoneCommand(command.ShowOne):
                         "Attribute '%s' is in an incorrect format. "
                         "Attributes are <key>:<value> formatted" % attr
                     )
+
+        if parsed_args.pool_id:
+            if attributes == None:
+                attributes = {}
+            # attributes pool_id wins over argument
+            if attributes['pool_id'] == None or attributes['pool_id'] == '':
+                attributes["pool_id"] = parsed_args.pool_id
 
         data = client.zone_imports.create(zone_file_contents, attributes)
         _format_zone_import_record(data)
