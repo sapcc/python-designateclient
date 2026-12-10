@@ -23,11 +23,6 @@ patches:
     depends_on: []
     status: pending
 
-  - id: PATCH-004
-    title: Allow Zone Serial to be set
-    depends_on: [PATCH-003]
-    status: pending
-
   - id: PATCH-005
     title: Add zone import force command
     depends_on: [PATCH-002]

@@ -29,12 +29,6 @@ patches:
     status: integrated
     commits:
       - "00d9ba6"
-
-  - id: PATCH-004
-    title: Allow Zone Serial to be set
-    depends_on: [PATCH-003]
-    status: integrated
-    commits:
       - "19d00ab"
 
   - id: PATCH-005
