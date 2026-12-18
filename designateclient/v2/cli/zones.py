@@ -149,6 +149,10 @@ class CreateZoneCommand(command.ShowOne):
         parser.add_argument('--description', help='Description')
         parser.add_argument('--masters', help='Zone Masters', nargs='+')
         parser.add_argument('--attributes', help='Zone Attributes', nargs='+')
+        parser.add_argument('--pool-id',
+                            required=False,
+                            help="Pool ID where zone should be scheduled",
+                            type=str)
 
         common.add_all_common_options(parser)
 
@@ -174,6 +178,11 @@ class CreateZoneCommand(command.ShowOne):
                         f"Attribute '{attr}' is in an incorrect format. "
                         "Attributes are <key>:<value> formatted"
                     )
+
+        if parsed_args.pool_id:
+            # an explicit pool_id in --attributes wins
+            payload.setdefault('attributes', {}).setdefault(
+                'pool_id', parsed_args.pool_id)
 
         if parsed_args.type == 'PRIMARY':
             # email is just for PRIMARY.
@@ -724,7 +733,7 @@ class ImportZoneCommand(command.ShowOne):
                             help='Path to a zone file', type=str)
         parser.add_argument('--attributes', help='Zone Attributes',
                             nargs='+')
-        parser.add_argument('--pool_id',
+        parser.add_argument('--pool-id',
                             required=False,
                             help="Pool ID where zone should be scheduled",
                             type=str)
@@ -754,11 +763,9 @@ class ImportZoneCommand(command.ShowOne):
                     )
 
         if parsed_args.pool_id:
-            if attributes == None:
-                attributes = {}
-            # attributes pool_id wins over argument
-            if attributes['pool_id'] == None or attributes['pool_id'] == '':
-                attributes["pool_id"] = parsed_args.pool_id
+            # an explicit pool_id in --attributes wins
+            attributes = attributes or {}
+            attributes.setdefault('pool_id', parsed_args.pool_id)
 
         data = client.zone_imports.create(zone_file_contents, attributes)
         _format_zone_import_record(data)
