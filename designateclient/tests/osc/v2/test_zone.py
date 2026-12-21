@@ -124,6 +124,27 @@ class TestDesignateImportZone(utils.TestCommand):
             {'pool_id': pool_id},
         )
 
+    def test_import_zone_with_old_pool_id(self):
+        # Make sure --pool_id still works
+        pool_id = '794ccc2c-d751-44fe-b57f-8894c9f5c842'
+        arg_list = [
+            self.zone_file,
+            '--pool_id', pool_id,
+        ]
+        verify_args = [
+            ('zone_file_path', self.zone_file),
+            ('pool_id', pool_id),
+        ]
+
+        self.dns_client.zone_imports.create.return_value = {'id': 'fake-id'}
+
+        parsed_args = self.check_parser(self.cmd, arg_list, verify_args)
+        self.cmd.take_action(parsed_args)
+
+        self.dns_client.zone_imports.create.assert_called_once_with(
+            '$ORIGIN example.devstack.org.\n',
+            {'pool_id': pool_id},
+        )
 
 class TestDesignateListZones(utils.TestCommand):
     def setUp(self):

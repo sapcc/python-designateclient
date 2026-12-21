@@ -733,7 +733,7 @@ class ImportZoneCommand(command.ShowOne):
                             help='Path to a zone file', type=str)
         parser.add_argument('--attributes', help='Zone Attributes',
                             nargs='+')
-        parser.add_argument('--pool-id',
+        parser.add_argument('--pool-id', '--pool_id',
                             required=False,
                             help="Pool ID where zone should be scheduled",
                             type=str)
