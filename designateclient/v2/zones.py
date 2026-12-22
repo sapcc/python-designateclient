@@ -19,6 +19,7 @@ from designateclient.v2 import utils as v2_utils
 
 class ZoneController(V2Controller):
     def create(self, name, type_=None, email=None, description=None, ttl=None,
+               expire=None, retry=None, minimum=None, serial=None,
                masters=None, attributes=None):
         type_ = type_ or 'PRIMARY'
 
@@ -33,6 +34,15 @@ class ZoneController(V2Controller):
 
             if ttl is not None:
                 data['ttl'] = ttl
+
+            if expire is not None:
+                data['expire'] = expire
+            if retry is not None:
+                data['retry'] = retry
+            if minimum is not None:
+                data['minimum'] = minimum
+            if serial is not None:
+                data['serial'] = serial
 
         elif type_ == 'SECONDARY' and masters:
             data['masters'] = masters
@@ -212,9 +222,13 @@ class ZoneShareController(V2Controller):
 
         return self._post(f'/zones/{zone_id}/shares', data=data)
 
-    def list(self, zone, criterion=None, marker=None, limit=None):
-        zone_id = v2_utils.resolve_by_name(self.client.zones.list, zone)
-        url = self.build_url(f'/zones/{zone_id}/shares',
+    def list(self, zone=None, criterion=None, marker=None, limit=None):
+        if zone:
+            zone_id = v2_utils.resolve_by_name(self.client.zones.list, zone)
+            criterion = dict()
+            criterion['zone_id'] = zone_id
+
+        url = self.build_url('/zones/shares',
                              criterion, marker, limit)
 
         return self._get(url, response_key='shared_zones')
